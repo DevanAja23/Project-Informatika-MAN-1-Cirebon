@@ -11,17 +11,22 @@
   flex-direction: column;
   align-items: flex-start;
   justify-content: center;
-  padding: 10px 15px;
+  padding: clamp(8px, 1.5vw, 16px) clamp(12px, 2vw, 20px);
   box-sizing: border-box;
-  min-height: 90px;
+  min-height: clamp(80px, 10vw, 110px);
+  transition: all 0.3s ease;
 }
 
 .header1 h1 {
-  margin: 20px 9px 4px;
+  margin: clamp(12px, 2vw, 22px) clamp(8px, 1.2vw, 12px) clamp(4px, 0.8vw, 8px);
+  font-size: clamp(1.4rem, 2vw, 2.2rem);
+  line-height: 1.2;
 }
 
 .header1 p {
-  margin: 0 9px 20px;
+  margin: 0 clamp(8px, 1.2vw, 12px) clamp(12px, 2vw, 22px);
+  font-size: clamp(0.8rem, 1vw, 1rem);
+  line-height: 1.4;
 }
 
 .header1 img[src*="logo"] {
@@ -29,6 +34,13 @@
   right: 15px;
   top: 50%;
   transform: translateY(-50%);
-  height: 80px;
+  height: clamp(50px, 7vw, 80px);
   width: auto;
+  transition: transform 0.3s ease, filter 0.3s ease;
+  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.15));
+}
+
+.header1 img[src*="logo"]:hover {
+  transform: translateY(-50%) scale(1.08);
+  filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.25));
 }
